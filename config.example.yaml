@@ -1,0 +1,50 @@
+git:
+  path: ./data/repo
+  author_name: netbackup
+  author_email: netbackup@localhost
+
+schedule:
+  cron: "0 */6 * * *"
+  timezone: Europe/Moscow
+  run_on_start: true
+
+telegram:
+  token: ${NETBACKUP_BOT_TOKEN}
+  admin_ids: [123456789]
+  inline_limit: 3000
+
+collector:
+  concurrency: 10
+  timeout: 30
+  retries: 2
+  retry_delay: 5
+  strict_host_key: false
+
+defaults:
+  username: ${NETBACKUP_USER}
+  password: ${NETBACKUP_PASSWORD}
+  secret: ${NETBACKUP_ENABLE:-}
+  port: 22
+
+logging:
+  level: INFO
+  file: ./data/netbackup.log
+
+devices:
+  - name: core-sw1
+    host: 10.0.0.1
+    platform: cisco_iosxe
+  - name: dist-nx1
+    host: 10.0.0.2
+    platform: cisco_nxos
+  - name: edge-eos1
+    host: 10.0.0.3
+    platform: arista_eos
+    username: backup-ro
+    password: ${NETBACKUP_EOS_PASSWORD}
+  - name: border-jun1
+    host: 10.0.0.4
+    platform: juniper_junos
+  - name: pe-xr1
+    host: 10.0.0.5
+    platform: cisco_iosxr
