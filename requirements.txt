@@ -1,0 +1,11 @@
+scrapli[asyncssh]>=2024.7.30
+asyncssh>=2.14
+gitpython>=3.1.43
+pydantic>=2.7,<3
+pyyaml>=6.0
+aiogram>=3.13,<4
+ttp>=0.9.5
+apscheduler>=3.10,<4
+loguru>=0.7
+ruff>=0.6
+pytest>=8

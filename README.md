@@ -18,6 +18,18 @@ overridden per device with `command`.
 
 Bot commands (admins only): `/status`, `/backup [device ...]`, `/help`.
 
+## Local start
+    python -m venv .venv && source .venv/bin/activate
+    pip install -r requirements.txt
+    export PYTHONPATH=src
+    cp config.example.yaml config.yaml
+    cp .env.example .env   # fill in the values, then: set -a; source .env; set +a
+    python -m netbackup check --config config.yaml
+    python -m netbackup once --config config.yaml
+    python -m netbackup run --config config.yaml
+
+
+
 ## Repository layout
 
 One file per device: `configs/<device>.cfg`. Every change is one commit, so `git log -p` and
